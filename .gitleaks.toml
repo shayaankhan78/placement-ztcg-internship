@@ -1,0 +1,19 @@
+title = "placement-ztcg-internship Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "custom-bearer-token"
+description = "Detect hardcoded HTTP Bearer tokens"
+regex = '''(?i)bearer\s+[a-z0-9\-._~+/]+=*'''
+tags = ["secret", "bearer", "auth"]
+
+[allowlist]
+description = "Allow synthetic decoy tokens only in unit tests"
+paths = [
+    '''tests/test_secret_hygiene\.py''',
+]
+regexes = [
+    '''DECOY_TEST_TOKEN_[A-Z0-9_]+''',
+]
