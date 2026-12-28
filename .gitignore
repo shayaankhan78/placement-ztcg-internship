@@ -1,0 +1,29 @@
+# Secrets & environment variables
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+*credentials*.json
+*secrets*.json
+*token*.txt
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Generated logs & OS files
+logs/
+*.log
+.DS_Store
+Thumbs.db
